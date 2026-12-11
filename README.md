@@ -36,6 +36,27 @@ curl -s http://127.0.0.1:23131/actions/state -H 'Content-Type: application/json'
 
 HTTP 使用与 CLI 相同的动作和输入。接口表见 `docs/SPEC.md`，数据和事务边界见 `docs/DESIGN.md`。现有地址 1 班次的历史行为见 `docs/OPERATIONS.md`。
 
+## 缺源班次与修订窗口
+
+坐标 1 的工人整班不回包时，工作台不再拿采用卡最早坐标的数顶替，而是用当前
+采用卡的全部份额在模 65537 下重建同一个一次仿射编码，取坐标 1 的有符号值作为
+块贡献，并逐点核验一致性；整步仍共用一个精确比例，峰值不超过 `cap` 不缩放。
+新准备材料只有与已消费安装票逐块精确相容时才允许续装，封步 checkpoint 必须
+符合封步时采用的证据。
+
+`fixtures/revision-window.json` 的完整主流程（先装先头 `embed`、`late` 补报
+后的不相容拒绝、`compatible_late` 相容续装封步、`alias-window.json` 右案
+正确贡献 5 的旧数值对照、磁盘重开与子步继承）可用真实 CLI 子进程一键复现：
+
+```sh
+PYTHONPATH=src python3 scripts/revision_window.py
+PYTHONPATH=src python3 -m unittest tests.test_revision_window -v
+```
+
+操作步骤、等待与先装的交付影响、预期权重（等待 `{embed:13,head:26}`、先装
+`embed=14` 后续装被拒、相容分支 `{embed:14,head:25}`、alias 右案 embed=15）
+见 `docs/REVISION_WINDOW.md`。
+
 ## 可选部署
 
 可选容器服务 `docker compose up --build`，单容器数据卷持久化，无外部中间件。

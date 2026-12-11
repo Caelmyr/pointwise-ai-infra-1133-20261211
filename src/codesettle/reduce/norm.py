@@ -1,15 +1,35 @@
 from fractions import Fraction
 
-from codesettle.contracts import P, digest, scalar
+from codesettle.contracts import digest, scalar
+from codesettle.reduce.encoding import contribution, evidence, signed
+
+__all__ = [
+    "signed",
+    "affine_contribution",
+    "step_factor",
+    "basis",
+    "compare",
+    "partition",
+    "metrics",
+    "contributions",
+]
 
 
-def signed(residue):
-    return residue if residue <= P // 2 else residue - P
+def affine_contribution(card):
+    """Reconstruct the block contribution from every adopted share.
+
+    The old station protocol read the share at the smallest adopted
+    coordinate and treated it as the contribution.  That only worked when
+    the coordinate-1 worker answered; with a missing primary worker the
+    earliest share is ``f(x_min)``, not ``f(1)``.  The affine reconstruction
+    below is exact for any nonempty witness set of at least two coordinates
+    and rejects cards whose shares disagree with one encoding.
+    """
+    return contribution(card)
 
 
-def native(card):
-    """Primary worker station protocol. The native target has coordinate 1."""
-    return signed(card["nodes"][0]["value"])
+# Backwards-compatible alias for callers that used the old recovery name.
+native = affine_contribution
 
 
 def step_factor(raw, cap):
@@ -17,15 +37,23 @@ def step_factor(raw, cap):
     return Fraction(cap, peak) if peak > cap else Fraction(1)
 
 
-def basis(plan, cards, recover):
-    sources = {card["block"]: card["stamp"] for card in cards}
-    raw = {card["block"]: recover(card) for card in cards}
+def basis(plan, cards, recover=affine_contribution):
+    ordered = sorted(cards, key=lambda card: plan["blocks"].index(card["block"]))
+    sources = {card["block"]: card["stamp"] for card in ordered}
+    # Fit each card once: the auditable encoding evidence carries the exact
+    # signed f(1) contribution used by the step-wide scaling rule.
+    encodings = {card["block"]: evidence(card) for card in ordered}
+    if recover is affine_contribution:
+        raw = {block: item["contribution"] for block, item in encodings.items()}
+    else:
+        raw = {card["block"]: recover(card) for card in ordered}
     factor = step_factor(raw, plan["cap"])
     deltas = {block: scalar(factor * value) for block, value in raw.items()}
     plan_data = {
         "run": plan["run"],
         "layout": plan["stamp"],
         "sources": sources,
+        "encodings": encodings,
         "raw": raw,
         "factor": scalar(factor),
         "deltas": deltas,

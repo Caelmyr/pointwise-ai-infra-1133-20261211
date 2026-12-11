@@ -1,7 +1,7 @@
 from codesettle.contracts import digest, ratio, require, scalar
 
 
-def make(plan, by_block):
+def make(plan, by_block, seal=None):
     weights = {block: by_block[block]["weight"] for block in plan["blocks"]}
     receipts = {block: by_block[block]["token"] for block in plan["blocks"]}
     content = {
@@ -11,6 +11,13 @@ def make(plan, by_block):
         "weights": weights,
         "receipts": receipts,
     }
+    if seal is not None:
+        # The checkpoint is handed over under the evidence active at the
+        # moment of sealing; these pins let the successor and auditors verify
+        # that the immutable tickets assemble into that exact step material.
+        content["seal_basis"] = seal["stamp"]
+        content["factor"] = seal["factor"]
+        content["sources"] = dict(seal["sources"])
     return dict(content, stamp=digest(content))
 
 

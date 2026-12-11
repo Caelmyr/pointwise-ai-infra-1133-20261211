@@ -8,12 +8,15 @@ KEY = re.compile(r"[a-z][a-z0-9-]{0,39}\Z")
 
 
 class Fault(Exception):
-    def __init__(self, code, detail, status=409):
+    def __init__(self, code, detail, status=409, extra=None):
         super().__init__(detail)
         self.code, self.detail, self.status = code, detail, status
+        self.extra = extra or {}
 
     def payload(self):
-        return {"error": self.code, "detail": self.detail}
+        payload = {"error": self.code, "detail": self.detail}
+        payload.update(self.extra)
+        return payload
 
 
 def encode(value):

@@ -1,7 +1,8 @@
 from codesettle.commit.checkpoint import changes, compare, make, required_blocks
-from codesettle.contracts import fields, key
+from codesettle.contracts import Fault, fields, key
 from codesettle.layout.contracts import block_in
 from codesettle.layout.service import config
+from codesettle.weights.composition import conflicts as composition_conflicts
 from codesettle.weights.service import installed
 
 
@@ -14,7 +15,23 @@ def close(tx, body):
         return previous
     by_block = installed(tx, run)
     required_blocks(plan, by_block)
-    card = make(plan, by_block)
+    # The checkpoint must describe exactly the evidence adopted at sealing.
+    # Tickets are immutable, so a revision landing after the last install but
+    # before close can only be sealed when every consumed delta still matches
+    # the current step material; otherwise refuse without writing a checkpoint.
+    from codesettle.reduce.service import calculate
+
+    seal = calculate(tx, run)
+    mismatches = composition_conflicts(seal, by_block)
+    if mismatches:
+        raise Fault(
+            "seal-evidence",
+            "Installed tickets do not compose with the evidence adopted at close; "
+            "the immutable weights cannot be rewritten",
+            409,
+            {"conflicts": mismatches, "basis": seal["stamp"]},
+        )
+    card = make(plan, by_block, seal)
     tx.put("final", run, "head", card)
     tx.record(run, "closed", {"stamp": card["stamp"]})
     return card

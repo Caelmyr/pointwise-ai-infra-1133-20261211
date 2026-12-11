@@ -1,5 +1,6 @@
 from codesettle.contracts import digest, fields, require
 from codesettle.layout.contracts import block_in, worker_x
+from codesettle.reduce.encoding import fit_affine
 from codesettle.wire.contracts import revision_for
 
 
@@ -22,6 +23,10 @@ def certificate(plan, block, revision, shares):
     coords = [
         {"worker": row["worker"], "x": row["x"], "value": row["value"]} for row in shares
     ]
+    # Every adopted share must lie on the single affine encoding for this
+    # block/revision.  A contradiction fails the adoption transaction before
+    # the card is stored or becomes the active card.
+    fit_affine({"block": block, "revision": revision, "nodes": coords})
     content = {
         "run": plan["run"],
         "manifest": plan["stamp"],

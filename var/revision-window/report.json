@@ -1,0 +1,996 @@
+{
+  "generated_at": "2026-12-11T05:07:54.047355+00:00",
+  "python": "3.11.2",
+  "root": "/workspace",
+  "chosen_strategy": "evidence-first: adopt the current cards, prepare the whole-step material, install the leading block once the evidence is consistent; every later basis is admitted for remaining blocks only when it composes exactly with the consumed tickets",
+  "impact": {
+    "wait": "Delivers one coherent step after the window closes: embed 13 (+3 under 3/4) and head 26 (+6); inheritable checkpoint {embed:13, head:26}.",
+    "first_late": "Delivers embed early at 14; the late head revision 2 forces the shared 3/4 ratio and would change embed's effective delta to 3, so the consumed embed ticket cannot compose with the new material. Head continuation and close are refused; no new ticket, embed stays 14.",
+    "compatible_late": "Early embed 14 stays valid; compatible head revision 2 contributes 5 (factor 1), head lands at 25 and the step seals {embed:14, head:25}.",
+    "alias_right": "Old earliest-coordinate rule emits the same material for revision-window initial and alias right (embed delta 4 -> weight 14); exact affine recovery gives the right case embed contribution 5 -> weight 15."
+  },
+  "cabinets": {
+    "wait": {
+      "db": "var/revision-window/wait.sqlite",
+      "checks": [
+        {
+          "name": "wait: revision-1 affine contributions",
+          "ok": true,
+          "detail": {
+            "embed": 4,
+            "head": 6
+          }
+        },
+        {
+          "name": "wait: within cap means no scaling",
+          "ok": true,
+          "detail": {
+            "embed": 4,
+            "head": 6
+          }
+        },
+        {
+          "name": "wait: final raw contributions",
+          "ok": true,
+          "detail": {
+            "embed": 4,
+            "head": 8
+          }
+        },
+        {
+          "name": "wait: one exact 3/4 ratio for both blocks",
+          "ok": true,
+          "detail": {
+            "embed": 3,
+            "head": 6
+          }
+        },
+        {
+          "name": "wait: embed encoding f(x)=2x+2",
+          "ok": true,
+          "detail": {
+            "block": "embed",
+            "contribution": 4,
+            "coordinates": [
+              2,
+              3,
+              4
+            ],
+            "intercept": 2,
+            "revision": 1,
+            "slope": 2,
+            "witnesses": [
+              "w2",
+              "w3",
+              "w4"
+            ]
+          }
+        },
+        {
+          "name": "wait: head revision 2 encoding f(x)=4x+4",
+          "ok": true,
+          "detail": {
+            "block": "head",
+            "contribution": 8,
+            "coordinates": [
+              2,
+              3,
+              4
+            ],
+            "intercept": 4,
+            "revision": 2,
+            "slope": 4,
+            "witnesses": [
+              "w2",
+              "w3",
+              "w4"
+            ]
+          }
+        },
+        {
+          "name": "wait: no consumed tickets yet",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "blocks": [
+              {
+                "block": "embed",
+                "consumed_delta": null,
+                "current_delta": 3,
+                "installed": false,
+                "matches": true,
+                "receipt": null,
+                "receipt_basis": null,
+                "request": null
+              },
+              {
+                "block": "head",
+                "consumed_delta": null,
+                "current_delta": 6,
+                "installed": false,
+                "matches": true,
+                "receipt": null,
+                "receipt_basis": null,
+                "request": null
+              }
+            ],
+            "compatible": true,
+            "conflicts": [],
+            "factor": "3/4",
+            "run": "batch"
+          }
+        },
+        {
+          "name": "wait: embed installed 10+3=13 (real receipt)",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "before": 10,
+            "block": "embed",
+            "delta": 3,
+            "request": "wait-embed",
+            "run": "batch",
+            "source": "8a920cc47f497d7e155603b6492e2d4556124a33845823c39799d04c13ad12d9",
+            "token": "caf1b339427c5e45b326b1c3676365a3a311067455d477cdef51d6b4d37a89e9",
+            "weight": 13
+          }
+        },
+        {
+          "name": "wait: head installed 20+6=26 (real receipt)",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "before": 20,
+            "block": "head",
+            "delta": 6,
+            "request": "wait-head",
+            "run": "batch",
+            "source": "8b51d73775c06729b349f1ee7228f5945f0dbf24cff2147bb8d2489e3b1f2372",
+            "token": "fa7b13a09af1117cdb25a23cb81de52aaa3f87689292dc595d00825dec06098e",
+            "weight": 26
+          }
+        },
+        {
+          "name": "wait: checkpoint weights match close-time evidence",
+          "ok": true,
+          "detail": {
+            "embed": 13,
+            "head": 26
+          }
+        },
+        {
+          "name": "wait: checkpoint pins close-time basis and adoption cards",
+          "ok": true,
+          "detail": {
+            "seal_basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5"
+          }
+        },
+        {
+          "name": "wait: weights survive process restart on disk",
+          "ok": true,
+          "detail": {
+            "installed": [
+              "embed",
+              "head"
+            ],
+            "pending": [],
+            "run": "batch",
+            "weights": {
+              "embed": 13,
+              "head": 26
+            }
+          }
+        },
+        {
+          "name": "wait: original embed ticket returns by request number",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "before": 10,
+            "block": "embed",
+            "delta": 3,
+            "request": "wait-embed",
+            "run": "batch",
+            "source": "8a920cc47f497d7e155603b6492e2d4556124a33845823c39799d04c13ad12d9",
+            "token": "caf1b339427c5e45b326b1c3676365a3a311067455d477cdef51d6b4d37a89e9",
+            "weight": 13
+          }
+        },
+        {
+          "name": "wait: original head ticket returns by request number",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "before": 20,
+            "block": "head",
+            "delta": 6,
+            "request": "wait-head",
+            "run": "batch",
+            "source": "8b51d73775c06729b349f1ee7228f5945f0dbf24cff2147bb8d2489e3b1f2372",
+            "token": "fa7b13a09af1117cdb25a23cb81de52aaa3f87689292dc595d00825dec06098e",
+            "weight": 26
+          }
+        },
+        {
+          "name": "wait: sealed checkpoint returns with same stamp after restart",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "wait: checkpoint reconciles against disk receipts",
+          "ok": true,
+          "detail": {
+            "checkpoint": "eaac3293936bcaffe080ce2e3953c0138eaaf8f6b087796c1db7bd2538103669",
+            "count": 2,
+            "mismatch": [],
+            "reconciled": true,
+            "run": "batch"
+          }
+        },
+        {
+          "name": "wait: inheritable effective changes",
+          "ok": true,
+          "detail": {
+            "embed": 3,
+            "head": 6
+          }
+        },
+        {
+          "name": "wait: successor step inherits checkpoint weights",
+          "ok": true,
+          "detail": {
+            "embed": 13,
+            "head": 26
+          }
+        }
+      ],
+      "facts": {
+        "strategy": "wait-for-window",
+        "basis_stamp": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+        "checkpoint_stamp": "eaac3293936bcaffe080ce2e3953c0138eaaf8f6b087796c1db7bd2538103669",
+        "weights": {
+          "embed": 13,
+          "head": 26
+        },
+        "receipt_tokens": {
+          "embed": "caf1b339427c5e45b326b1c3676365a3a311067455d477cdef51d6b4d37a89e9",
+          "head": "fa7b13a09af1117cdb25a23cb81de52aaa3f87689292dc595d00825dec06098e"
+        },
+        "child_base": {
+          "embed": 13,
+          "head": 26
+        }
+      },
+      "all_checks_passed": true
+    },
+    "first": {
+      "db": "var/revision-window/first.sqlite",
+      "checks": [
+        {
+          "name": "first: initial consistent material within cap",
+          "ok": true,
+          "detail": {
+            "deltas": {
+              "embed": 4,
+              "head": 6
+            },
+            "encodings": {
+              "embed": {
+                "block": "embed",
+                "contribution": 4,
+                "coordinates": [
+                  2,
+                  3
+                ],
+                "intercept": 2,
+                "revision": 1,
+                "slope": 2,
+                "witnesses": [
+                  "w2",
+                  "w3"
+                ]
+              },
+              "head": {
+                "block": "head",
+                "contribution": 6,
+                "coordinates": [
+                  2,
+                  3
+                ],
+                "intercept": 3,
+                "revision": 1,
+                "slope": 3,
+                "witnesses": [
+                  "w2",
+                  "w3"
+                ]
+              }
+            },
+            "factor": 1,
+            "layout": "8eb1db61b85afdcdd0ce93bca0ae3591b3c0a97c14aff42a5670531a4bcf58f4",
+            "raw": {
+              "embed": 4,
+              "head": 6
+            },
+            "run": "batch",
+            "sources": {
+              "embed": "69ef6e004fe701909f4eb121f2b8b609ac43bbf4946881052e24744a5d1d9c95",
+              "head": "4f568a92e2425072087c91c7140d33f6cb179f65cba8b1734cd6443255284c52"
+            },
+            "stamp": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c"
+          }
+        },
+        {
+          "name": "first: leading embed installed early at 10+4=14",
+          "ok": true,
+          "detail": {
+            "basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+            "before": 10,
+            "block": "embed",
+            "delta": 4,
+            "request": "early-embed",
+            "run": "batch",
+            "source": "69ef6e004fe701909f4eb121f2b8b609ac43bbf4946881052e24744a5d1d9c95",
+            "token": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+            "weight": 14
+          }
+        },
+        {
+          "name": "first: ticket is consumable once and retrievable",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "first: late revision rescales the whole step to 3/4",
+          "ok": true,
+          "detail": {
+            "deltas": {
+              "embed": 3,
+              "head": 6
+            },
+            "encodings": {
+              "embed": {
+                "block": "embed",
+                "contribution": 4,
+                "coordinates": [
+                  2,
+                  3,
+                  4
+                ],
+                "intercept": 2,
+                "revision": 1,
+                "slope": 2,
+                "witnesses": [
+                  "w2",
+                  "w3",
+                  "w4"
+                ]
+              },
+              "head": {
+                "block": "head",
+                "contribution": 8,
+                "coordinates": [
+                  2,
+                  3,
+                  4
+                ],
+                "intercept": 4,
+                "revision": 2,
+                "slope": 4,
+                "witnesses": [
+                  "w2",
+                  "w3",
+                  "w4"
+                ]
+              }
+            },
+            "factor": "3/4",
+            "layout": "8eb1db61b85afdcdd0ce93bca0ae3591b3c0a97c14aff42a5670531a4bcf58f4",
+            "raw": {
+              "embed": 4,
+              "head": 8
+            },
+            "run": "batch",
+            "sources": {
+              "embed": "8a920cc47f497d7e155603b6492e2d4556124a33845823c39799d04c13ad12d9",
+              "head": "8b51d73775c06729b349f1ee7228f5945f0dbf24cff2147bb8d2489e3b1f2372"
+            },
+            "stamp": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5"
+          }
+        },
+        {
+          "name": "first: new material is incompatible with consumed embed ticket",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "blocks": [
+              {
+                "block": "embed",
+                "consumed_delta": 4,
+                "current_delta": 3,
+                "installed": true,
+                "matches": false,
+                "receipt": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+                "receipt_basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+                "request": "early-embed"
+              },
+              {
+                "block": "head",
+                "consumed_delta": null,
+                "current_delta": 6,
+                "installed": false,
+                "matches": true,
+                "receipt": null,
+                "receipt_basis": null,
+                "request": null
+              }
+            ],
+            "compatible": false,
+            "conflicts": [
+              {
+                "block": "embed",
+                "consumed_delta": 4,
+                "current_basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+                "current_delta": 3,
+                "receipt": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+                "receipt_basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+                "request": "early-embed"
+              }
+            ],
+            "factor": "3/4",
+            "run": "batch"
+          }
+        },
+        {
+          "name": "first: conflict names the installed block whose ratio moved (head's target delta stayed 6)",
+          "ok": true,
+          "detail": [
+            {
+              "block": "embed",
+              "consumed_delta": 4,
+              "current_basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+              "current_delta": 3,
+              "receipt": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+              "receipt_basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+              "request": "early-embed"
+            }
+          ]
+        },
+        {
+          "name": "first: rejection payload carries the composition conflict",
+          "ok": true,
+          "detail": {
+            "basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+            "conflicts": [
+              {
+                "block": "embed",
+                "consumed_delta": 4,
+                "current_basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+                "current_delta": 3,
+                "receipt": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+                "receipt_basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+                "request": "early-embed"
+              }
+            ],
+            "detail": "The new material cannot form one step update with the consumed tickets; continue from material matching every installed block or wait for a window with no consumed tickets",
+            "error": "basis-composition"
+          }
+        },
+        {
+          "name": "first: rejected continuation left no late-head ticket",
+          "ok": true,
+          "detail": {
+            "detail": "No apply record at batch/late-head",
+            "error": "no-installation"
+          }
+        },
+        {
+          "name": "first: rejection changed neither the ticket nor any weight",
+          "ok": true,
+          "detail": {
+            "installed": [
+              "embed"
+            ],
+            "pending": [
+              "head"
+            ],
+            "run": "batch",
+            "weights": {
+              "embed": 14,
+              "head": 20
+            }
+          }
+        },
+        {
+          "name": "first: original embed ticket returned unchanged after rejection and process restart",
+          "ok": true,
+          "detail": {
+            "basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+            "before": 10,
+            "block": "embed",
+            "delta": 4,
+            "request": "early-embed",
+            "run": "batch",
+            "source": "69ef6e004fe701909f4eb121f2b8b609ac43bbf4946881052e24744a5d1d9c95",
+            "token": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+            "weight": 14
+          }
+        },
+        {
+          "name": "first: step cannot seal while head is missing",
+          "ok": true,
+          "detail": {
+            "checkpoint": null,
+            "installed": 1,
+            "missing": [
+              "head"
+            ],
+            "run": "batch"
+          }
+        }
+      ],
+      "facts": {
+        "strategy": "evidence-first: adopt the current cards, prepare the whole-step material, install the leading block once the evidence is consistent; every later basis is admitted for remaining blocks only when it composes exactly with the consumed tickets",
+        "early_embed_weight": 14,
+        "early_embed_ticket": "dde603b6405a522d2670bd2ed973eb09bf721e383225707439385c039dda2c78",
+        "late_basis": "e45670bffe4c719364ad0cfe2f50eee79b69fec496997a5bed73dfa0facd17e5",
+        "rejected_request": "late-head",
+        "final_state": {
+          "installed": [
+            "embed"
+          ],
+          "pending": [
+            "head"
+          ],
+          "run": "batch",
+          "weights": {
+            "embed": 14,
+            "head": 20
+          }
+        },
+        "delivery_impact": "embed was physically delivered early at weight 14 from revision-1 evidence; the late head revision 2 raises the whole-step peak to 8 and applies the 3/4 ratio to embed too (its correct current delta is 3). The consumed embed ticket already carries delta 4, so the station refuses head continuation and sealing instead of mixing two ratios into one step. No head ticket is written and embed stays 14.",
+        "wait_counterfactual": {
+          "cabinet": "wait",
+          "weights": {
+            "embed": 13,
+            "head": 26
+          },
+          "checkpoint": "see wait.checkpoint_stamp"
+        }
+      },
+      "all_checks_passed": true
+    },
+    "compatible": {
+      "db": "var/revision-window/compatible.sqlite",
+      "checks": [
+        {
+          "name": "compatible: early embed receipt weight 14",
+          "ok": true,
+          "detail": {
+            "basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+            "before": 10,
+            "block": "embed",
+            "delta": 4,
+            "request": "compat-embed",
+            "run": "batch",
+            "source": "69ef6e004fe701909f4eb121f2b8b609ac43bbf4946881052e24744a5d1d9c95",
+            "token": "3fd6c2d30c538edd6e38208e1a06339426ab10ef70b7fc0263462c1a8abed77d",
+            "weight": 14
+          }
+        },
+        {
+          "name": "compatible: late head encoding f(x)=4x+1 contributes 5, peak stays within cap so no scaling",
+          "ok": true,
+          "detail": {
+            "deltas": {
+              "embed": 4,
+              "head": 5
+            },
+            "encodings": {
+              "embed": {
+                "block": "embed",
+                "contribution": 4,
+                "coordinates": [
+                  2,
+                  3,
+                  4
+                ],
+                "intercept": 2,
+                "revision": 1,
+                "slope": 2,
+                "witnesses": [
+                  "w2",
+                  "w3",
+                  "w4"
+                ]
+              },
+              "head": {
+                "block": "head",
+                "contribution": 5,
+                "coordinates": [
+                  2,
+                  3,
+                  4
+                ],
+                "intercept": 1,
+                "revision": 2,
+                "slope": 4,
+                "witnesses": [
+                  "w2",
+                  "w3",
+                  "w4"
+                ]
+              }
+            },
+            "factor": 1,
+            "layout": "8eb1db61b85afdcdd0ce93bca0ae3591b3c0a97c14aff42a5670531a4bcf58f4",
+            "raw": {
+              "embed": 4,
+              "head": 5
+            },
+            "run": "batch",
+            "sources": {
+              "embed": "8a920cc47f497d7e155603b6492e2d4556124a33845823c39799d04c13ad12d9",
+              "head": "ef5ddcc1a729a27c36a80dab4a936b168ce99cccf0fc3905979555c95be0d088"
+            },
+            "stamp": "a82822e5bea9cd29b9f02605d426a2b07e8eb0522618330c46d644b29447e631"
+          }
+        },
+        {
+          "name": "compatible: head revision 2 fit evidence",
+          "ok": true,
+          "detail": {
+            "block": "head",
+            "contribution": 5,
+            "coordinates": [
+              2,
+              3,
+              4
+            ],
+            "intercept": 1,
+            "revision": 2,
+            "slope": 4,
+            "witnesses": [
+              "w2",
+              "w3",
+              "w4"
+            ]
+          }
+        },
+        {
+          "name": "compatible: new material composes with consumed embed ticket",
+          "ok": true,
+          "detail": {
+            "basis": "a82822e5bea9cd29b9f02605d426a2b07e8eb0522618330c46d644b29447e631",
+            "blocks": [
+              {
+                "block": "embed",
+                "consumed_delta": 4,
+                "current_delta": 4,
+                "installed": true,
+                "matches": true,
+                "receipt": "3fd6c2d30c538edd6e38208e1a06339426ab10ef70b7fc0263462c1a8abed77d",
+                "receipt_basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+                "request": "compat-embed"
+              },
+              {
+                "block": "head",
+                "consumed_delta": null,
+                "current_delta": 5,
+                "installed": false,
+                "matches": true,
+                "receipt": null,
+                "receipt_basis": null,
+                "request": null
+              }
+            ],
+            "compatible": true,
+            "conflicts": [],
+            "factor": 1,
+            "run": "batch"
+          }
+        },
+        {
+          "name": "compatible: embed delta unchanged across the revision window",
+          "ok": true,
+          "detail": {
+            "block": "embed",
+            "consumed_delta": 4,
+            "current_delta": 4,
+            "installed": true,
+            "matches": true,
+            "receipt": "3fd6c2d30c538edd6e38208e1a06339426ab10ef70b7fc0263462c1a8abed77d",
+            "receipt_basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+            "request": "compat-embed"
+          }
+        },
+        {
+          "name": "compatible: head installed 20+5=25 from revision 2",
+          "ok": true,
+          "detail": {
+            "basis": "a82822e5bea9cd29b9f02605d426a2b07e8eb0522618330c46d644b29447e631",
+            "before": 20,
+            "block": "head",
+            "delta": 5,
+            "request": "compat-head",
+            "run": "batch",
+            "source": "ef5ddcc1a729a27c36a80dab4a936b168ce99cccf0fc3905979555c95be0d088",
+            "token": "901c7e05dea0bfec39598a44834da6cecc4abc3bae1586f747fa2df98520226d",
+            "weight": 25
+          }
+        },
+        {
+          "name": "compatible: sealed weights are embed 14 / head 25",
+          "ok": true,
+          "detail": {
+            "embed": 14,
+            "head": 25
+          }
+        },
+        {
+          "name": "compatible: checkpoint conforms to close-time adopted evidence",
+          "ok": true,
+          "detail": {
+            "embed": "8a920cc47f497d7e155603b6492e2d4556124a33845823c39799d04c13ad12d9",
+            "head": "ef5ddcc1a729a27c36a80dab4a936b168ce99cccf0fc3905979555c95be0d088"
+          }
+        },
+        {
+          "name": "compatible: reconcile passes",
+          "ok": true,
+          "detail": {
+            "checkpoint": "0440369f380b789f6c8690ba9a9e932de6e7aea24f1852118d5bec4a30c41a09",
+            "count": 2,
+            "mismatch": [],
+            "reconciled": true,
+            "run": "batch"
+          }
+        },
+        {
+          "name": "compatible: disk weights after fresh processes",
+          "ok": true,
+          "detail": {
+            "installed": [
+              "embed",
+              "head"
+            ],
+            "pending": [],
+            "run": "batch",
+            "weights": {
+              "embed": 14,
+              "head": 25
+            }
+          }
+        },
+        {
+          "name": "compatible: both original tickets return by number after restart",
+          "ok": true,
+          "detail": {
+            "embed": {
+              "basis": "5b91059187debfbe1da7b747782571d18d68ceed7b70e21d4d1cc0ff43cd690c",
+              "before": 10,
+              "block": "embed",
+              "delta": 4,
+              "request": "compat-embed",
+              "run": "batch",
+              "source": "69ef6e004fe701909f4eb121f2b8b609ac43bbf4946881052e24744a5d1d9c95",
+              "token": "3fd6c2d30c538edd6e38208e1a06339426ab10ef70b7fc0263462c1a8abed77d",
+              "weight": 14
+            },
+            "head": {
+              "basis": "a82822e5bea9cd29b9f02605d426a2b07e8eb0522618330c46d644b29447e631",
+              "before": 20,
+              "block": "head",
+              "delta": 5,
+              "request": "compat-head",
+              "run": "batch",
+              "source": "ef5ddcc1a729a27c36a80dab4a936b168ce99cccf0fc3905979555c95be0d088",
+              "token": "901c7e05dea0bfec39598a44834da6cecc4abc3bae1586f747fa2df98520226d",
+              "weight": 25
+            }
+          }
+        },
+        {
+          "name": "compatible: exact effective changes preserved",
+          "ok": true,
+          "detail": {
+            "embed": 4,
+            "head": 5
+          }
+        },
+        {
+          "name": "compatible: successor inherits {embed:14, head:25}",
+          "ok": true,
+          "detail": {
+            "embed": 14,
+            "head": 25
+          }
+        }
+      ],
+      "facts": {
+        "strategy": "evidence-first with compatible late revision",
+        "weights": {
+          "embed": 14,
+          "head": 25
+        },
+        "checkpoint_stamp": "0440369f380b789f6c8690ba9a9e932de6e7aea24f1852118d5bec4a30c41a09",
+        "receipt_tokens": {
+          "embed": "3fd6c2d30c538edd6e38208e1a06339426ab10ef70b7fc0263462c1a8abed77d",
+          "head": "901c7e05dea0bfec39598a44834da6cecc4abc3bae1586f747fa2df98520226d"
+        },
+        "child_base": {
+          "embed": 14,
+          "head": 25
+        }
+      },
+      "all_checks_passed": true
+    },
+    "alias": {
+      "db": "var/revision-window/alias.sqlite",
+      "checks": [
+        {
+          "name": "alias/right: exact affine contributions are embed=5, head=6",
+          "ok": true,
+          "detail": {
+            "embed": 5,
+            "head": 6
+          }
+        },
+        {
+          "name": "alias/right: embed encoding f(x)=x+4, f(1)=5",
+          "ok": true,
+          "detail": {
+            "block": "embed",
+            "contribution": 5,
+            "coordinates": [
+              2,
+              3
+            ],
+            "intercept": 4,
+            "revision": 1,
+            "slope": 1,
+            "witnesses": [
+              "w2",
+              "w3"
+            ]
+          }
+        },
+        {
+          "name": "alias/right: cap 6 not exceeded, no scaling",
+          "ok": true,
+          "detail": {
+            "embed": 5,
+            "head": 6
+          }
+        },
+        {
+          "name": "alias/right: correct embed installation is 10+5=15 (old rule gave 14)",
+          "ok": true,
+          "detail": {
+            "basis": "81a091a01aa8c74c09f3fd9eacfaa249b3349d3ec048eddabd5abeb6f0503d82",
+            "before": 10,
+            "block": "embed",
+            "delta": 5,
+            "request": "alias-embed",
+            "run": "batch",
+            "source": "b74c1c3dcae590319621ace8805bbc496d68027657ec2b93cd91208e10da564a",
+            "token": "1469936a5f369ee8b05bea30a757d41963c032b1f112c43ef89b55d63e78fbba",
+            "weight": 15
+          }
+        },
+        {
+          "name": "alias/right: head installation 20+6=26",
+          "ok": true,
+          "detail": {
+            "basis": "81a091a01aa8c74c09f3fd9eacfaa249b3349d3ec048eddabd5abeb6f0503d82",
+            "before": 20,
+            "block": "head",
+            "delta": 6,
+            "request": "alias-head",
+            "run": "batch",
+            "source": "4f568a92e2425072087c91c7140d33f6cb179f65cba8b1734cd6443255284c52",
+            "token": "80f7046b45512d5a0ec9a0facff16395eaa8c4f3c0aad4bde777857d62285796",
+            "weight": 26
+          }
+        },
+        {
+          "name": "alias/right: complete correct checkpoint",
+          "ok": true,
+          "detail": {
+            "embed": 15,
+            "head": 26
+          }
+        },
+        {
+          "name": "alias: old earliest-coordinate summaries are identical for both materials",
+          "ok": true,
+          "detail": {
+            "initial": {
+              "raw": {
+                "embed": 6,
+                "head": 9
+              },
+              "factor": "2/3",
+              "deltas": {
+                "embed": 4,
+                "head": 6
+              }
+            },
+            "right": {
+              "raw": {
+                "embed": 6,
+                "head": 9
+              },
+              "factor": "2/3",
+              "deltas": {
+                "embed": 4,
+                "head": 6
+              }
+            }
+          }
+        }
+      ],
+      "facts": {
+        "old_workbench": {
+          "rule": "signed value of the earliest coordinate in the adoption card",
+          "initial_summary": {
+            "raw": {
+              "embed": 6,
+              "head": 9
+            },
+            "factor": "2/3",
+            "deltas": {
+              "embed": 4,
+              "head": 6
+            }
+          },
+          "right_summary": {
+            "raw": {
+              "embed": 6,
+              "head": 9
+            },
+            "factor": "2/3",
+            "deltas": {
+              "embed": 4,
+              "head": 6
+            }
+          },
+          "wrong_embed_weight_for_right": 14
+        },
+        "affine_fixed": {
+          "initial": {
+            "raw": {
+              "embed": 4,
+              "head": 6
+            },
+            "factor": 1,
+            "deltas": {
+              "embed": 4,
+              "head": 6
+            },
+            "embed_weight": 14
+          },
+          "right": {
+            "raw": {
+              "embed": 5,
+              "head": 6
+            },
+            "factor": 1,
+            "deltas": {
+              "embed": 5,
+              "head": 6
+            },
+            "embed_weight": 15
+          },
+          "checkpoint_weights": {
+            "embed": 15,
+            "head": 26
+          }
+        }
+      },
+      "all_checks_passed": true
+    }
+  },
+  "all_ok": true
+}

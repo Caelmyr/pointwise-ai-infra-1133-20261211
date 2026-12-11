@@ -1,12 +1,12 @@
 from codesettle.adoption.service import active
 from codesettle.contracts import fields
 from codesettle.layout.service import config, open_step
-from codesettle.reduce.norm import basis, compare, native
+from codesettle.reduce.norm import basis, compare
 
 
 def calculate(tx, run):
     plan, cards = active(tx, run)
-    return basis(plan, cards, native)
+    return basis(plan, cards)
 
 
 def inspect(tx, body):
@@ -61,6 +61,8 @@ def details(tx, body):
         "basis": current["stamp"],
         "contribution": current["raw"][block],
         "delta": current["deltas"][block],
+        "factor": current["factor"],
+        "encoding": current["encodings"][block],
         "source": current["sources"][block],
     }
 

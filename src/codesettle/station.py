@@ -46,6 +46,7 @@ ACTIONS = {
         weights.applied_bases,
         weights.receipt_page,
         weights.installation_origin,
+        weights.composition,
         commit.close,
         commit.checkpoint,
         commit.effective,

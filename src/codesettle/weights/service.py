@@ -1,7 +1,8 @@
-from codesettle.contracts import fields, key, require
+from codesettle.contracts import Fault, fields, key, require
 from codesettle.layout.contracts import block_in
 from codesettle.layout.service import config, open_step
 from codesettle.reduce.service import calculate
+from codesettle.weights.composition import block_view, conflicts as composition_conflicts
 from codesettle.weights.tray import application, receipt, repeat, totals
 
 
@@ -18,6 +19,7 @@ def readiness(tx, plan, proposal):
         "Prepare the currently adopted evidence before installing",
         409,
     )
+    return live
 
 
 def apply(tx, body):
@@ -29,14 +31,25 @@ def apply(tx, body):
     if previous is not None:
         return repeat(previous, block, stamp)
     open_step(tx, run)
+    by_block = installed(tx, run)
     require(
-        tx.get("installed", run, block) is None,
+        block not in by_block,
         "installed",
         "This block already has an installation receipt",
         409,
     )
     proposal = tx.need("basis", run, stamp, "no-basis")
-    readiness(tx, plan, proposal)
+    live = readiness(tx, plan, proposal)
+    mismatches = composition_conflicts(live, by_block)
+    if mismatches:
+        raise Fault(
+            "basis-composition",
+            "The new material cannot form one step update with the consumed tickets; "
+            "continue from material matching every installed block or wait for a "
+            "window with no consumed tickets",
+            409,
+            {"conflicts": mismatches, "basis": live["stamp"]},
+        )
     row = receipt(plan, request, block, proposal)
     tx.put("installed", run, block, row)
     tx.put("apply", run, request, row)
@@ -44,6 +57,24 @@ def apply(tx, body):
         run, "installed", {"block": block, "request": request, "delta": row["delta"]}
     )
     return row
+
+
+def composition(tx, body):
+    """Verdict: can the current prepared material continue the installed step?"""
+    fields(body, "run")
+    plan = config(tx, body["run"])
+    run = plan["run"]
+    proposal = calculate(tx, run)
+    by_block = installed(tx, run)
+    mismatches = composition_conflicts(proposal, by_block)
+    return {
+        "run": run,
+        "basis": proposal["stamp"],
+        "factor": proposal["factor"],
+        "compatible": not mismatches,
+        "conflicts": mismatches,
+        "blocks": block_view(plan, proposal, by_block),
+    }
 
 
 def receipt_lookup(tx, body):
