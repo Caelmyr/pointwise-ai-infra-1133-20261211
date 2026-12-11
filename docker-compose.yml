@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:23131:23131"
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - training-data:/data
+volumes:
+  training-data:

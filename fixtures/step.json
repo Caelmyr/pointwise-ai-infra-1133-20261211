@@ -1,0 +1,1 @@
+{"run":"morning","blocks":["embed","head"],"workers":[{"worker":"w1","x":1},{"worker":"w2","x":2},{"worker":"w3","x":3},{"worker":"w4","x":4}],"cap":6,"base":{"embed":10,"head":20},"parent":null}

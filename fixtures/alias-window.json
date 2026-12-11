@@ -1,0 +1,10 @@
+{
+  "run": "batch",
+  "packet": "left-or-right",
+  "right": [
+    {"block": "embed", "revision": 1, "worker": "w2", "value": 6},
+    {"block": "embed", "revision": 1, "worker": "w3", "value": 7},
+    {"block": "head", "revision": 1, "worker": "w2", "value": 9},
+    {"block": "head", "revision": 1, "worker": "w3", "value": 12}
+  ]
+}

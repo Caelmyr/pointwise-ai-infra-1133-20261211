@@ -1,0 +1,31 @@
+{
+  "step": {
+    "run": "batch",
+    "blocks": ["embed", "head"],
+    "workers": [
+      {"worker": "w1", "x": 1}, {"worker": "w2", "x": 2},
+      {"worker": "w3", "x": 3}, {"worker": "w4", "x": 4}
+    ],
+    "cap": 6,
+    "base": {"embed": 10, "head": 20},
+    "parent": null
+  },
+  "initial": [
+    {"block": "embed", "revision": 1, "worker": "w2", "value": 6},
+    {"block": "head", "revision": 1, "worker": "w2", "value": 9},
+    {"block": "head", "revision": 1, "worker": "w3", "value": 12},
+    {"block": "embed", "revision": 1, "worker": "w3", "value": 8}
+  ],
+  "late": [
+    {"block": "embed", "revision": 1, "worker": "w4", "value": 10},
+    {"block": "head", "revision": 2, "worker": "w2", "value": 12},
+    {"block": "head", "revision": 2, "worker": "w3", "value": 16},
+    {"block": "head", "revision": 2, "worker": "w4", "value": 20}
+  ],
+  "compatible_late": [
+    {"block": "embed", "revision": 1, "worker": "w4", "value": 10},
+    {"block": "head", "revision": 2, "worker": "w2", "value": 9},
+    {"block": "head", "revision": 2, "worker": "w3", "value": 13},
+    {"block": "head", "revision": 2, "worker": "w4", "value": 17}
+  ]
+}
